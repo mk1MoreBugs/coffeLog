@@ -1,0 +1,276 @@
+# Структура проекта coffeLog v6 (Django 6 + DRF + PostgreSQL, Vue 3 + TypeScript + Pinia)
+
+## ФРОНТЕНД /frontend/
+```
+/frontend/
+├── src/
+│   ├── main.ts                          # Точка входа
+│   ├── App.vue                          # Корневой компонент
+│   ├── vite.config.ts                  # Настройка Vite
+│   └── env.d.ts                         # Типы окружения
+│
+├── src/sections/                        # Основные секции приложения
+│   ├── PouringView.vue                 # Просмотр вливаний (Pourings)
+│   ├── CoffeePackView.vue              # Пачки кофе (CoffeePacks)
+│   ├── WaterBatchView.vue               # Вода (WaterBatches)
+│   ├── GrinderView.vue                  # Кофемолки (Grinders)
+│   └── SessionView.vue                  # Сессии (Sessions)
+│
+├── src/components/                       # Переиспользуемые компоненты
+│   ├── ProgressBar.vue                  # Прогресс бар (температура, время)
+│   ├── TasteMeter.vue                   # Метр вкусов (кислотность, сладость, горечь)
+│   ├── DescriptionBadge.vue             # Бейдж дескриптора
+│   ├── PouringCard.vue                  # Карточка вливания
+│   └── CoffeePackCard.vue               # Карточка пачки кофе
+│
+├── src/composables/                      # Логика на composable'х
+│   ├── usePourings.ts                   # Логика вливаний
+│   ├── useCoffeePacks.ts                # Логика пачек
+│   ├── useWaterBatches.ts               # Логика воды
+│   └── useGrinders.ts                    # Логика кофемолок
+│
+├── src/views/                           # Router views (RouteViews)
+│   ├── PouringsView.vue                 # Просмотр вливаний
+│   ├── CoffeePacksView.vue              # Пачки кофе
+│   ├── WaterBatchesView.vue             # Вода
+│   └── GrindersView.vue                 # Кофемолки
+│
+├── src/stores/                          # Pinia stores
+│   ├── pourings.ts                      # Store для вливаний
+│   ├── coffeePacks.ts                   # Store для пачек
+│   ├── waterBatches.ts                  # Store для воды
+│   └── grinders.ts                       # Store для кофемолок
+│
+├── src/services/                        # API сервисы
+│   ├── api.ts                           # Общие HTTP запросы
+│   ├── pouringsService.ts                # Сервис Pourings
+│   ├── coffeePacksService.ts             # Сервис CoffeePacks
+│   ├── waterBatchesService.ts            # Сервис WaterBatches
+│   └── grindersService.ts                # Сервис Grinders
+│
+├── src/types/                           # Типы TypeScript
+│   ├── pouring.ts                       # Тип Pouring
+│   ├── coffeePack.ts                    # Тип CoffeePack
+│   ├── waterBatch.ts                    # Тип WaterBatch
+│   └── grinder.ts                        # Тип Grinder
+│
+├── public/                              # Статические файлы
+└── index.html                           # HTML шаблон
+```
+
+## БЭКЕНД /backend/
+```
+/backend/
+├── coffelogs/                            # Основные модули Django
+│   ├── __init__.py                       # Пакетное объявление
+│   ├── urls.py                           # URL конфигурация
+│   ├── views.py                          # Django классы views
+│   │   └── coffee_log/
+│   │       ├── views.py                  # API endpoints
+│   │       ├── pouring_api.py            # API Pourings
+│   │       ├── coffee_pack_api.py         # API CoffeePacks
+│   │       ├── water_batch_api.py         # API WaterBatches
+│   │       ├── grinder_api.py             # API Grinders
+│   │       └── session_api.py             # API Sessions
+│   └── models/                           # Django модели (ORM)
+│       ├── __init__.py
+│       ├── pouring_model.py              # Pouring модель
+│       ├── coffee_pack_model.py           # CoffeePack модель
+│       ├── water_batch_model.py           # WaterBatch модель
+│       ├── grinder_model.py               # Grinder модель
+│       └── session_model.py               # Session модель
+│
+├── coffelogs/                            # Модули Django (views/models/admin)
+│   ├── urls/                             # URL модуля
+│   │   └── __init__.py
+│   ├── management/                       # Задачи управления
+│   ├── templates/                        # Шаблони Django
+│   └── migrations/                       # Миграции БД
+│       ├── 0001_initial.py                # Первая миграция (всё таблицы)
+│       └── 0002_add_descriptors.py        # Добавление дескрипторов (опционально)
+│
+├── docker/                               # Docker конфигурация
+│   ├── Dockerfile                        # Docker образ Django
+│   └── docker-compose.yml                # Compose файл
+│
+├── manage.py                             # Команда управления Django
+└── requirements.txt                      # Зависимости Python
+```
+
+## БАЗА ДАННЫХ /schema.sql
+```
+/backend/
+└── schema.sql                            # SQL схема БД
+```
+
+## КОНФИГУРАЦИЯ /config/
+```
+/config/
+├── env.example                           # Переменные окружения
+├── production.env                        # Production конфигурация
+└── settings/
+    ├── __init__.py                      # Общие настройки
+    └── database.py                      # Настройки БД (PostgreSQL)
+```
+
+## ДОКУМЕНТАЦИЯ /docs/
+```
+/docs/
+├── database_schema.md                    # Документация схемы БД
+├── api_reference.md                      # API документация
+└── deployment.md                         # Инструкция по деплою
+```
+
+## ДОПОЛНИТЕЛЬНО
+```
+/coffeLog/
+├── README.md                             # Основное описание
+├── setup.sh                              # Скрипт установки (backend + frontend)
+└── dev-setup.sh                          # Скрипт локального окружения
+```
+
+---
+
+## СХЕМА БАЗЫ ДАННЫХ PostgreSQL
+
+### Таблица: pourings (вливания)
+```sql
+CREATE TABLE IF NOT EXISTS "pourings" (
+    id SERIAL PRIMARY KEY,
+    datetime TIMESTAMP NOT NULL,
+    pour_number INTEGER NOT NULL,
+    is_bloom BOOLEAN NOT NULL DEFAULT FALSE, -- Болус (первое вливание)
+    pour_weight DECIMAL(10,2) NOT NULL,      -- Вес вливания (г)
+    start_time TIMESTAMP NOT NULL,            -- Время начала вливания
+    end_time TIMESTAMP NOT NULL,               -- Время окончания вливания
+    created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+### Таблица: coffeePacks (пачки кофе)
+```sql
+CREATE TABLE IF NOT EXISTS "coffeepacks" (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    roast_date DATE NOT NULL,                 -- Дата обжарки
+    opening_date DATE NOT NULL,               -- Дата открытия пакетика
+    descriptors TEXT[],                       -- Массив дескрипторов (текстовая строка с запятыми)
+    vendor VARCHAR(100),                      -- Производитель/продавец
+    processing_method VARCHAR(50),            -- Метод обработки
+    act VARCHAR(20),                          -- Активность (Green, Medium, Full)
+    comment TEXT,                              -- Примечание о пачке
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Индексы для coffeePacks
+CREATE INDEX idx_coffeePacks_opening_date ON "coffeepacks" (opening_date DESC);
+CREATE INDEX idx_coffeePacks_processing_method ON "coffeepacks" (processing_method);
+```
+
+### Таблица: waterBatches (вода)
+```sql
+CREATE TABLE IF NOT EXISTS "waterbatches" (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,               -- Название воды (например, "Сухая вода")
+    date DATE NOT NULL,                       -- Дата использования
+    ppm INTEGER NOT NULL,                     -- Проводимость (ppm)
+    act VARCHAR(20),                          -- Активность воды (Green, Medium, Full)
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Индексы для waterBatches
+CREATE INDEX idx_waterBatches_date ON "waterbatches" (date DESC);
+```
+
+### Таблица: grinders (кофемолки)
+```sql
+CREATE TABLE IF NOT EXISTS "grinders" (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,               -- Название кофёмолки
+    date DATE NOT NULL,                       -- Дата установки/калибровки
+    act VARCHAR(20),                          -- Активность кофёмолки (Green, Medium, Full)
+    comment TEXT,                             -- Примечание о кофёмолке
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Индексы для grinders
+CREATE INDEX idx_grinders_date ON "grinders" (date DESC);
+```
+
+### Таблица: sessions (сессии приготовления)
+```sql
+CREATE TABLE IF NOT EXISTS "sessions" (
+    id SERIAL PRIMARY KEY,
+    datetime TIMESTAMP NOT NULL,              -- Время сессии
+    coffee_pack_id INTEGER NOT NULL,          -- Ссылка на пачку кофе
+    water_batch_id INTEGER NOT NULL,          -- Ссылка на воду
+    pour_number INTEGER NOT NULL DEFAULT 1,   -- Номер вливания в этой сессии
+    coffee_weight DECIMAL(10,2) NOT NULL,     -- Вес кофе (г)
+    water_weight DECIMAL(10,2) NOT NULL,      -- Вес воды (г)
+    grind_size VARCHAR(50),                   -- Размер помола
+    grinder_id INTEGER,                        -- Ссылка на кофёмолку
+    temperature_celsius DECIMAL(5,1) NOT NULL, -- Температура воды (°C)
+    total_time_minutes INTEGER NOT NULL,      -- Общее время приготовления (мин)
+    acidity INTEGER NOT NULL DEFAULT 0,       -- Кислотность (1-5)
+    sweetness INTEGER NOT NULL DEFAULT 0,     -- Сладость (1-5)
+    bitterness INTEGER NOT NULL DEFAULT 0,    -- Горечь (1-5)
+    descriptors TEXT[],                       -- Массив дескрипторов сессии
+    comment TEXT,                              -- Комментарии о сессии
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Индексы для sessions
+CREATE INDEX idx_sessions_datetime ON "sessions" (datetime DESC);
+CREATE INDEX idx_sessions_coffee_pack_id ON "sessions" (coffee_pack_id);
+CREATE INDEX idx_sessions_water_batch_id ON "sessions" (water_batch_id);
+CREATE INDEX idx_sessions_grinder_id ON "sessions" (grinder_id);
+
+-- ФУНКЦИЯ для получения уникальных идентификаторов вливаний в сессию
+CREATE OR REPLACE FUNCTION get_unique_pouring_number_for_session(
+    p_session_id INTEGER
+) RETURNS INTEGER AS $$
+BEGIN
+    RETURN COALESCE((SELECT COALESCE(MAX(pouring_number), 0) + 1 
+                     FROM "sessions" WHERE id = p_session_id), 1);
+END;
+$$ LANGUAGE plpgsql;
+```
+
+### Таблица: sessionPourings (связь сессия-вливание)
+```sql
+CREATE TABLE IF NOT EXISTS "sessionpourings" (
+    id SERIAL PRIMARY KEY,
+    session_id INTEGER NOT NULL,               -- Ссылка на сессию
+    pour_number INTEGER NOT NULL DEFAULT 1,   -- Номер вливания (для множественных вливаний)
+    act VARCHAR(20),                          -- Активность (Green, Medium, Full)
+    
+    -- Чужие ключи
+    FOREIGN KEY (session_id) REFERENCES "sessions"(id) ON DELETE CASCADE,
+    
+    CREATE UNIQUE CONSTRAINT uq_session_pouring_number 
+        UNIQUE (session_id, pour_number) -- Уникальность вливаний в сессии
+);
+
+-- Индексы для sessionPourings
+CREATE INDEX idx_sessionPourings_session_id ON "sessionpourings" (session_id);
+```
+
+---
+
+## ЗАМЕЧАНИЯ ПО СХЕМЕ
+
+### 1. Дескрипторы
+- `descriptors` представлены как массивы текста (`TEXT[]`)
+- Это позволяет хранить несколько дескрипторов на запись
+- Пример значения: `['Fruity', 'Floral', 'Nutty']` или `'Caramel,Nutty,Chewy'` (в старых версиях)
+
+### 2. Активность (act)
+- Для кофе/воды/кофёмолки используется кодировка 'G'='Green', 'M'='Medium', 'F'='Full'
+- Можно расширить до более детального описания при необходимости
+
+### 3. Временные соотношения
+- Все временные метки хранятся в `TIMESTAMP` (с точностью до наносекунд)
+- Для отчётов удобно конвертировать в `MINUTE` для округления
+
+### 4. JSON/Гибкие поля
+- При необходимости можно добавить `JSONB` столбец для хранения дополнительных параметров (вкус, цвет, температура и т. д.)

@@ -20,7 +20,7 @@
 ## 2. Ограничения и индексы
 
 - Инвариант, который держит БД, — `CheckConstraint` в `Meta.constraints`.
-  Django 5.2: параметр `condition`, не `check`.
+  Django 6: параметр `condition`, не `check`.
 
 ```python
 class Meta:

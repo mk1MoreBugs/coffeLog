@@ -1,4 +1,4 @@
-# Модуль: Django 5 + DRF
+# Модуль: Django 6 + DRF
 
 Слои и границы — `shared/ARCHITECTURE.md`. Здесь только Django/DRF.
 

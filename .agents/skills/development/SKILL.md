@@ -1,7 +1,7 @@
 ---
 name: development
 description: >
-  Правила кодинга coffeLog: Django 5 + DRF + PostgreSQL, Vue 3 +
+  Правила кодинга coffeLog: Django 6 + DRF + PostgreSQL, Vue 3 +
   TypeScript + Pinia; слои, API, схема БД, Docker. Загружай перед
   проектированием, написанием или ревью кода.
 ---

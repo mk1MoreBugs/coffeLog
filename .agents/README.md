@@ -5,7 +5,7 @@
 
 ## Стек
 
-Монолит в одном репозитории: Django 5.2 + DRF + PostgreSQL 16,
+Монолит в одном репозитории: Django 6 + DRF + PostgreSQL 19,
 Vue 3 + TypeScript + Pinia + Vite, Docker Compose.
 
 Фронтенд — Vue, а не React: однофайловые компоненты держат шаблон,

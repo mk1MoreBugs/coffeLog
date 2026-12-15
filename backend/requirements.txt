@@ -1,0 +1,21 @@
+# Django 6.1.4
+Django==6.1.4
+
+# Django REST Framework
+djangorestframework==3.15.2
+
+# PostgreSQL driver
+psycopg2-binary==2.9.10
+
+# CORS configuration
+django-cors-headers==4.4.0
+
+# Async support
+asgiref==3.8.1
+
+# Development utilities
+django-debug-toolbar==4.4.0
+gunicorn==23.0.0
+
+# Database migrations (alternative)
+python-slugify==8.0.4

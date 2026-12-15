@@ -1,0 +1,84 @@
+graph TD
+    %% Styling for table nodes
+    classDef table fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef pk fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px;
+    classDef fk fill:#ffccbc,stroke:#bf360c,stroke-width:2px;
+    classDef uuid fill:#fff9c4,stroke:#f57f17,stroke-width:1px,stroke-dasharray: 5 5;
+
+    %% Tables
+    Pourings[Pourings]:::table
+    CoffeePacks[CoffeePacks]:::table
+    WaterBatches[WaterBatches]:::table
+    Grinders[Grinders]:::table
+    Sessions[Sessions]:::table
+    SessionPourings[SessionPourings]:::table
+
+    %% Table details
+    Pourings ~~~ id::pk ~~~ UUID PRIMARY KEY
+    Pourings ~~~ datetime:::timestamp
+    Pourings ~~~ pour_number:::integer
+    Pourings ~~~ is_bloom:::boolean
+    Pourings ~~~ pour_weight:::decimal
+    Pourings ~~~ start_time:::time HH:MM
+    Pourings ~~~ end_time:::time
+
+    CoffeePacks ~~~ id::pk ~~~ UUID PRIMARY KEY
+    CoffeePacks ~~~ name:::varchar
+    CoffeePacks ~~~ roast_date:::date
+    CoffeePacks ~~~ opening_date:::date
+    CoffeePacks ~~~ descriptors:::json/text
+    CoffeePacks ~~~ vendor:::varchar
+    CoffeePacks ~~~ processing_method:::varchar
+    CoffeePacks ~~~ act:::boolean true/false
+    CoffeePacks ~~~ comment:::text
+
+    WaterBatches ~~~ id::pk ~~~ UUID PRIMARY KEY
+    WaterBatches ~~~ name:::varchar
+    WaterBatches ~~~ date:::date
+    WaterBatches ~~~ ppm:::decimal
+    WaterBatches ~~~ act:::boolean true/false
+
+    Grinders ~~~ id::pk ~~~ UUID PRIMARY KEY
+    Grinders ~~~ name:::varchar
+    Grinders ~~~ date:::date
+    Grinders ~~~ act:::boolean true/false
+
+    Sessions ~~~ id::pk ~~~ UUID PRIMARY KEY
+    Sessions ~~~ datetime:::timestamp
+    Sessions ~~~ coffee_pack_id::fk REFERENCES CoffeePacks(id)
+    Sessions ~~~ water_batch_id::fk REFERENCES WaterBatches(id)
+    Sessions ~~~ pour_number:::integer
+    Sessions ~~~ coffee_weight:::decimal
+    Sessions ~~~ water_weight:::decimal
+    Sessions ~~~ grind_size:::varchar
+    Sessions ~~~ grinder_id::fk REFERENCES Grinders(id)
+    Sessions ~~~ temperature_celsius:::decimal
+    Sessions ~~~ total_time_minutes:::integer
+    Sessions ~~~ acidity:::varchar
+    Sessions ~~~ sweetness:::varchar
+    Sessions ~~~ bitterness:::varchar
+    Sessions ~~~ descriptors:::json/text
+    Sessions ~~~ comment:::text
+
+    SessionPourings ~~~ id::pk ~~~ UUID PRIMARY KEY
+    SessionPourings ~~~ session_id::fk REFERENCES Sessions(id)
+    SessionPourings ~~~ pouring_id::fk REFERENCES Pourings(id)
+
+    %% Relationships
+    CoffeePacks ===.--> Sessions:::"references"
+    WaterBatches ===.--> Sessions:::"references"
+    Grinders ===.--> Sessions:::"references"
+    Sessions .->~ SessionPourings
+    SessionPourings .->~ Pourings
+
+    %% Legend
+    note1[Legend]
+    note1 ==> uuid <br/>Primary Key (UUID)
+    note1 ==> timestamp <br/>DateTime
+    note1 ==> date <br/>Date only
+    note1 ==> time HH:MM <br/>Time in hours:min
+    note1 ==> varchar <br/>Variable character string
+    note1 ==> integer <br/>Integer number
+    note1 ==> boolean <br/>true/false (Actuality)
+    note1 ==> decimal <br/>Decimal numbers
+    note1 ==> json/text <br/>JSON array or text
