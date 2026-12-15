@@ -22,7 +22,7 @@ apps/brews/
 (`exception_handler.py`, `pagination.py`, `health`). Домен не импортирует
 `common.api`; `common.errors` — чистый Python.
 
-## 2. Вьюха тонкая
+## 2. View тонкий
 
 Отвечает за разбор входа, вызов сервиса/селектора, статус и
 сериализацию. Запрещены ORM, бизнес-правила, `atomic`, `try/except`

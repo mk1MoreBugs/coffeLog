@@ -12,8 +12,8 @@ description: >
 
 | Часть | Выбор |
 |---|---|
-| Backend | Python 3.12, Django 5.2, DRF, psycopg 3 |
-| БД | PostgreSQL 16 |
+| Backend | Python 3.14, Django 6.x.x, DRF, psycopg 3 |
+| БД | PostgreSQL 19-alpine |
 | Frontend | Vue 3, `<script setup>`, TypeScript strict, Pinia, Vue Router, Vite |
 | Тесты | pytest + pytest-django; Vitest + Vue Test Utils |
 | Запуск | Docker Compose (`db`, `backend`, `frontend`), Makefile; ruff, mypy, ESLint |
@@ -98,3 +98,6 @@ description: >
 - Подавления (`# noqa`, `@ts-ignore`, `eslint-disable`) — только с
   причиной в комментарии.
 - Итог прогонов (команды и результат) прикладывай в ответ.
+
+## Правила:
+- Скачивай и запускай python пакеты в .venv откружении (./backend/.venv/)
