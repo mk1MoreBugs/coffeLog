@@ -30,7 +30,7 @@
 | id | UUID PRIMARY KEY | - |
 | name | VARCHAR(100) | Название воды |
 | date | DATE | Дата |
-| ppm | DECIMAL(10,3) | Проводимость PPM |
+| ppm | smallint | Проводимость PPM |
 | act | BOOLEAN NOT NULL DEFAULT TRUE | Актуальность (true/false) |
 
 ### 4. Grinders — Кофемолки

@@ -1,15 +1,13 @@
-from .pourings import Pouring
+from .brew_logs import BrewLog
 from .coffee_packs import CoffeePack
-from .water_batches import WaterBatch
 from .grinders import Grinder
-from .sessions import Session
-from .session_pourings import SessionPouring
+from .pourings import Pouring
+from .water_sources import WaterSource
 
 __all__ = [
-    'Pouring',
+    'BrewLog',
     'CoffeePack',
-    'WaterBatch',
     'Grinder',
-    'Session',
-    'SessionPouring'
+    'Pouring',
+    'WaterSource',
 ]

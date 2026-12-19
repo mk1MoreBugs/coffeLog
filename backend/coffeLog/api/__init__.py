@@ -1,15 +1,13 @@
-from .pourings import PouringViewSet
+from .brew_logs import BrewLogViewSet
 from .coffee_packs import CoffeePackViewSet
-from .water_batches import WaterBatchViewSet
 from .grinders import GrinderViewSet
-from .sessions import SessionViewSet
-from .session_pourings import SessionPouringViewSet
+from .pourings import PouringViewSet
+from .water_sources import WaterSourceViewSet
 
 __all__ = [
-    'PouringViewSet',
+    'BrewLogViewSet',
     'CoffeePackViewSet',
-    'WaterBatchViewSet',
     'GrinderViewSet',
-    'SessionViewSet',
-    'SessionPouringViewSet'
+    'PouringViewSet',
+    'WaterSourceViewSet',
 ]

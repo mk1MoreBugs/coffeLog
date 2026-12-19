@@ -1,46 +1,72 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:19-alpine
     environment:
-      POSTGRES_DB: coffeelog
-      POSTGRES_USER: coffeelog_user
-      POSTGRES_PASSWORD: coffeelog_password
+      POSTGRES_DB: ${POSTGRES_DB:-coffeelog}
+      POSTGRES_USER: ${POSTGRES_USER:-coffeelog_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coffeelog_password}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # PostgreSQL 18+ хранит данные в /var/lib/postgresql/<version>/docker
+      - pgdata:/var/lib/postgresql
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "coffeelog_user"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-coffeelog_user} -d ${POSTGRES_DB:-coffeelog}",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   backend:
     build: ./backend
-    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     environment:
-      DJANGO_DB_NAME: coffeelog
-      DJANGO_DB_USER: coffeelog_user
-      DJANGO_DB_PASSWORD: coffeelog_password
-      DJANGO_DB_HOST: db
-      DJANGO_DB_PORT: 5432
-      DJANGO_DEBUG: 'True'
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-insecure-secret-key-change-me}
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend,0.0.0.0
+      DB_NAME: ${POSTGRES_DB:-coffeelog}
+      DB_USER: ${POSTGRES_USER:-coffeelog_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-coffeelog_password}
+      DB_HOST: db
+      DB_PORT: "5432"
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     ports:
       - "8000:8000"
+    volumes:
+      - ./backend:/app
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   frontend:
-    build: ./frontend
+    image: node:22-alpine
+    working_dir: /app
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - node_modules:/app/node_modules
     ports:
       - "5173:5173"
-    volumes:
-      - /app/frontend:/app
     depends_on:
       - backend
+    command: sh -c "npm install --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 5173"
 
 volumes:
   pgdata:
+  node_modules:

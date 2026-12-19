@@ -1,14 +1,22 @@
-from django.urls import path, include
+# Исправлено для запуска: router.register получал строковые пути вместо классов.
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
+from coffeLog.api import (
+    BrewLogViewSet,
+    CoffeePackViewSet,
+    GrinderViewSet,
+    PouringViewSet,
+    WaterSourceViewSet,
+)
+
 router = DefaultRouter()
-router.register(r'pourings', 'coffeLog.api.pourings.PouringViewSet', basename='pouring')
-router.register(r'packs', 'coffeLog.api.coffee_packs.CoffeePackViewSet', basename='pack')
-router.register(r'water', 'coffeLog.api.water_batches.WaterBatchViewSet', basename='water')
-router.register(r'grinders', 'coffeLog.api.grinders.GrinderViewSet', basename='grinder')
-router.register(r'sessions', 'coffeLog.api.sessions.SessionViewSet', basename='session')
-router.register(r'session-pourings', 'coffeLog.api.session_pourings.SessionPouringViewSet', basename='session-pouring')
+router.register(r'pourings', PouringViewSet, basename='pouring')
+router.register(r'packs', CoffeePackViewSet, basename='pack')
+router.register(r'water', WaterSourceViewSet, basename='water')
+router.register(r'grinders', GrinderViewSet, basename='grinder')
+router.register(r'brew-logs', BrewLogViewSet, basename='brew-log')
 
 urlpatterns = [
-    path('api/', include(router.urls)),
+    path('', include(router.urls)),
 ]
