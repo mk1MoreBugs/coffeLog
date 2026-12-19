@@ -4,6 +4,17 @@ from django.db import models
 class CoffeePack(models.Model):
     """Пачка кофе"""
 
+    class Meta:
+        verbose_name = 'Пачка кофе'
+        verbose_name_plural = 'Пачки кофе'
+        ordering = ['-roast_date']
+
+    id = models.UUIDField(
+        primary_key=True,
+        editable=False,
+        unique=True
+    )
+
     name = models.CharField(
         max_length=100,
         verbose_name='название',
@@ -48,11 +59,6 @@ class CoffeePack(models.Model):
         blank=True,
         null=True
     )
-
-    class Meta:
-        verbose_name = 'Пачка кофе'
-        verbose_name_plural = 'Пачки кофе'
-        ordering = ['-roast_date']
 
     def __str__(self):
         return f"{self.name} (обжарено {self.roast_date})"

@@ -1,58 +1,46 @@
 version: '3.8'
 
 services:
-  # PostgreSQL database server (Postgres 19-alpine)
-  postgres:
+  db:
     image: postgres:19-alpine
-    container_name: coffelogs_db
-    restart: unless-stopped
     environment:
-      POSTGRES_USER: coffelogs
-      POSTGRES_PASSWORD: coffelogs
-      POSTGRES_DB: coffelogs
+      POSTGRES_DB: coffeelog
+      POSTGRES_USER: coffeelog_user
+      POSTGRES_PASSWORD: coffeelog_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
     ports:
       - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./docs/init_database_0001.sql:/docker-entrypoint-initdb.d/init_database_0001.sql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "coffeelog_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
-  # Django backend server
   backend:
     build: ./backend
-    container_name: coffelogs_backend
-    restart: unless-stopped
-    command: python manage.py runserver 0.0.0.0:8000
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_DB_NAME: coffeelog
+      DJANGO_DB_USER: coffeelog_user
+      DJANGO_DB_PASSWORD: coffeelog_password
+      DJANGO_DB_HOST: db
+      DJANGO_DB_PORT: 5432
+      DJANGO_DEBUG: 'True'
     ports:
       - "8000:8000"
-    volumes:
-      - ./backend:/app
-      - /app/__pycache__
-    environment:
-      POSTGRES_DB: coffelogs
-      POSTGRES_USER: coffelogs
-      POSTGRES_PASSWORD: coffelogs
-      DB_NAME: coffelogs
-      DB_USER: coffelogs
-      DB_PASSWORD: coffelogs
-      DJANGO_SETTINGS_MODULE: coffeLog.settings
     depends_on:
-      postgres:
+      db:
         condition: service_healthy
 
-  # Vue frontend
   frontend:
-    image: node:18-alpine
-    container_name: coffelogs_frontend
-    command: npm run dev -- --host 0.0.0.0 --port 8080
+    build: ./frontend
     ports:
-      - "8080:8080"
+      - "5173:5173"
     volumes:
-      - ./frontend:/app
-      - /app/node_modules
-      - /app/__pycache__
+      - /app/frontend:/app
     depends_on:
-      backend:
-        condition: service_healthy
+      - backend
 
 volumes:
-  postgres_data:
+  pgdata:

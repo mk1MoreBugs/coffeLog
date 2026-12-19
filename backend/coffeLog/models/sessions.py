@@ -4,6 +4,17 @@ from django.db import models
 class Session(models.Model):
     """Сессия приготовления кофе"""
 
+    class Meta:
+        verbose_name = 'Сессия'
+        verbose_name_plural = 'Сессии'
+        ordering = ['-datetime']
+
+    id = models.UUIDField(
+        primary_key=True,
+        editable=False,
+        unique=True
+    )
+
     datetime = models.DateTimeField(
         'datetime',
         blank=False,

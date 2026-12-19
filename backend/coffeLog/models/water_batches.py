@@ -4,6 +4,17 @@ from django.db import models
 class WaterBatch(models.Model):
     """Вода"""
 
+    class Meta:
+        verbose_name = 'Вода'
+        verbose_name_plural = 'Воды'
+        ordering = ['-date']
+
+    id = models.UUIDField(
+        primary_key=True,
+        editable=False,
+        unique=True
+    )
+
     name = models.CharField(
         max_length=100,
         verbose_name='название',
