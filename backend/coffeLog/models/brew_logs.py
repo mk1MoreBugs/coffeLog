@@ -31,12 +31,6 @@ class BrewLog(models.Model):
         verbose_name='вода',
         db_column='water_batch_id',
     )
-    pouring = models.ForeignKey(
-        'Pouring',
-        on_delete=models.PROTECT,
-        related_name='brew_logs',
-        verbose_name='вливание',
-    )
     coffee_weight = models.DecimalField(
         'вес кофе (г)',
         max_digits=10,

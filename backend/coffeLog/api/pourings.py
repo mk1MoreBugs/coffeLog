@@ -9,7 +9,6 @@ class PouringSerializer(serializers.ModelSerializer):
         fields = [
             'id',
             'datetime',
-            'pour_number',
             'pour_weight',
             'start_time',
             'end_time',

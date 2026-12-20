@@ -6,8 +6,8 @@
 | Поле | Тип | Описание |
 |------|-----|----------|
 | id | UUID PRIMARY KEY | - |
+| brew_id | UUID FK → BrewLogs | ID заваривания |
 | datetime | TIMESTAMP WITH TIME ZONE | Время записи вливании |
-| pour_number | smallint | Номер вливания (1, 2, 3...) |
 | pour_weight | smallint | Вес вливания в граммах |
 | start_time | TIME NOT NULL | HH:MM (время начала) |
 | end_time | TIME | HH:MM (время окончания) |
@@ -48,7 +48,6 @@
 | datetime | TIMESTAMP WITH TIME ZONE | Время начала сессии |
 | coffee_pack_id | UUID FK → CoffeePacks | ID пачки кофе |
 | water_batch_id | UUID FK → WaterSource | ID воды |
-| pouring_id | UUID FK → Pourings | ID вливания |
 | coffee_weight | DECIMAL(10,3) | Вес кофе грамм |
 | water_weight | DECIMAL(10,3) | Вес воды мл |
 | grind_clicks | smallint | Помол (20, 21, 22 и т.д.) |
