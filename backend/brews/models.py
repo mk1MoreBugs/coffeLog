@@ -29,7 +29,6 @@ class BrewLog(models.Model):
         on_delete=models.PROTECT,
         related_name='brew_logs',
         verbose_name='вода',
-        db_column='water_batch_id',
     )
     coffee_weight = models.DecimalField(
         'вес кофе (г)',
@@ -84,13 +83,12 @@ class Pouring(models.Model):
         default=uuid.uuid4,
         editable=False,
     )
-    brew_id = models.ForeignKey(
+    brew = models.ForeignKey(
         'brews.BrewLog',
         on_delete=models.PROTECT,
         related_name='pourings',
         verbose_name='заваривание',
-        blank=True,
-        null=True,
+        db_column='brew_id',
     )
     datetime = models.DateTimeField('datetime')
     pour_weight = models.SmallIntegerField('вес вливания (г)')

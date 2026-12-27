@@ -31,6 +31,7 @@ class PouringSerializer(serializers.ModelSerializer):
         model = Pouring
         fields = [
             'id',
+            'brew',
             'datetime',
             'pour_weight',
             'start_time',

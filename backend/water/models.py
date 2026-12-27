@@ -20,7 +20,7 @@ class WaterSource(models.Model):
     name = models.CharField('название', max_length=100)
     date = models.DateField('дата')
     ppm = models.SmallIntegerField('ppm', blank=True, null=True)
-    act = models.BooleanField('актуальность (act)', default=True)
+    act = models.BooleanField('актуальность (act)', default=True, db_default=True)
 
     def __str__(self):
         return f"{self.name} ({self.date})"

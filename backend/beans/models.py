@@ -28,7 +28,7 @@ class CoffeePack(models.Model):
         blank=True,
         null=True,
     )
-    act = models.BooleanField('актуальность (act)', default=True)
+    act = models.BooleanField('актуальность (act)', default=True, db_default=True)
 
     def __str__(self):
         return f"{self.name} (обжарено {self.roast_date})"
