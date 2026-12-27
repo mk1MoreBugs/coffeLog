@@ -47,7 +47,7 @@
 | id | UUID PRIMARY KEY | - |
 | datetime | TIMESTAMP WITH TIME ZONE | Время начала сессии |
 | coffee_pack_id | UUID FK → CoffeePacks | ID пачки кофе |
-| water_batch_id | UUID FK → WaterSource | ID воды |
+| water_source_id | UUID FK → WaterSource | ID воды |
 | coffee_weight | DECIMAL(10,3) | Вес кофе грамм |
 | water_weight | DECIMAL(10,3) | Вес воды мл |
 | grind_clicks | smallint | Помол (20, 21, 22 и т.д.) |

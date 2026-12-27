@@ -48,7 +48,7 @@ git branch -d feature/<slug>
    Тест прошёл без кода — он не проверяет новое поведение, перепиши.
 2. **GREEN.** Напиши минимальный код, чтобы этот тест прошёл. Ничего
    «заодно». Запусти только его:
-   `docker compose exec -T backend pytest apps/<app>/tests/<file>.py -q`
+   `docker compose exec -T backend pytest <app>/tests/<file>.py -q`
    Ожидаемо: `1 passed`.
 3. **Повтори** для следующего поведения.
 4. **LINT.** `make lint-backend` / `make lint-frontend`. Исправь всё,

@@ -12,15 +12,15 @@ coffeLog/
 │   ├── manage.py
 │   ├── pytest.ini
 │   ├── requirements.txt / requirements-dev.txt
-│   ├── config/
-│   │   ├── settings/{base,dev,test,prod}.py
+│   ├── coffeLog/            # проект: настройки, корневые urls, wsgi/asgi
+│   │   ├── settings.py      # единый файл; окружение — через env
 │   │   ├── urls.py
 │   │   └── asgi.py, wsgi.py
-│   └── apps/
-│       ├── common/          # DomainError, handler, пагинация, health
-│       ├── accounts/        # User, вход
-│       ├── beans/           # зёрна
-│       └── brews/           # заваривания
+│   ├── common/              # DomainError, handler, пагинация, health
+│   ├── beans/               # пачки кофе
+│   ├── brews/               # заваривания и вливания
+│   ├── grinders/            # кофемолки
+│   └── water/               # вода
 ├── frontend/
 │   └── src/
 │       ├── app/             # main.ts, App.vue, router.ts
@@ -34,7 +34,10 @@ coffeLog/
 └── .env.example
 ```
 
-`apps/common` и `shared` — сквозные, без знания домена.
+Django-приложения-домены — пакеты верхнего уровня `backend/` рядом с
+пакетом проекта `coffeLog/` (классический `startproject`-стиль), не внутри
+`coffeLog/` и не под общей папкой `apps/`. `common` и `shared` — сквозные,
+без знания домена.
 
 ## 2. Backend: слои
 
@@ -47,7 +50,7 @@ coffeLog/
 
 Переход один: `api → services/selectors → models`. Через слой не
 прыгают. `domain` импортируют все, он не импортирует никого, кроме
-stdlib и `apps.common.errors`.
+stdlib и `common.errors`.
 
 ## 3. Frontend: слои
 

@@ -16,7 +16,7 @@
 В ответе — максимум 5 строк:
 
 ```
-Тест: apps/brews/tests/test_create_brew.py::test_creates_brew
+Тест: brews/tests/test_create_brew.py::test_creates_brew
 Файлы: tests/test_create_brew.py, services.py, api/views.py
 Проверка: make test-backend
 ```

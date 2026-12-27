@@ -12,19 +12,24 @@
 ```
 coffeLog/
 ├── backend/              # Django приложение
-│   ├── coffeLog/        # Основное приложение Django
-│   │   ├── api/         # ViewSet для DRF API
-│   │   ├── models/      # Django модели
-│   │   └── management/  # Управление (команды)
-│   ├── config/          # Настройки Django
+│   ├── coffeLog/         # проект: settings.py, urls.py, wsgi/asgi
+│   ├── common/           # сквозное: health, management-команды
+│   ├── beans/            # пачки кофе
+│   ├── brews/            # заваривания и вливания
+│   ├── grinders/         # кофемолки
+│   ├── water/            # вода
+│   ├── docs/             # документация БД
+│   ├── manage.py
 │   ├── Dockerfile
 │   └── requirements.txt
-├── frontend/            # Vue 3 приложение
-├── docs/               # Документация БД
-├── backend/
+├── frontend/             # Vue 3 приложение
 ├── docker-compose.yml
 └── README.md
 ```
+
+Каждый домен — отдельное Django-приложение верхнего уровня в `backend/`.
+API-слой (`api/serializers.py`, `api/views.py`, `api/urls.py`) живёт
+внутри своего домена; корневые `coffeLog/urls.py` собирают их под `/api/`.
 
 ## Запуск проекта
 
@@ -39,5 +44,5 @@ docker-compose up --build
 - `/api/packs/` - Пачки кофе (CRUD)
 - `/api/water/` - Вода (CRUD)
 - `/api/grinders/` - Кофемолки (CRUD)
-- `/api/sessions/` - Сессии (CRUD)
-- `/api/session-pourings/` - Связи сессия-вливание (CRUD)
+- `/api/brew-logs/` - Заваривания (CRUD)
+- `/api/health/` - Проверка живости сервиса

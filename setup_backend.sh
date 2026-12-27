@@ -11,12 +11,12 @@ cd "$BACKEND_DIR"
 echo "=== Installing Python dependencies ==="
 
 # Check if virtual environment exists, if not create it
-if [ ! -d venv ]; then
+if [ ! -d .venv ]; then
     echo "Creating virtual environment..."
-    python3 -m venv venv
+    python3 -m venv .venv
     
     # Activate virtual environment
-    source venv/bin/activate
+    source .venv/bin/activate
     
     # Upgrade pip and install packages from requirements.txt
     echo "Installing packages from requirements.txt..."

@@ -5,7 +5,7 @@
 ## 1. Приложение = домен
 
 ```
-apps/brews/
+brews/
 ├── models.py            # схема и связи
 ├── selectors.py         # чтение: фильтры, order_by, prefetch
 ├── services.py          # use-case: права, транзакция, запись
@@ -18,7 +18,9 @@ apps/brews/
 └── tests/
 ```
 
-`apps/common/` — сквозное: `errors.py` (`DomainError`) и `api/`
+Приложения-домены лежат пакетами верхнего уровня в `backend/` рядом с
+пакетом проекта `coffeLog/` (классический `startproject`-стиль).
+`common/` — сквозное: `errors.py` (`DomainError`) и `api/`
 (`exception_handler.py`, `pagination.py`, `health`). Домен не импортирует
 `common.api`; `common.errors` — чистый Python.
 
@@ -97,8 +99,8 @@ def list_brews(*, owner: User) -> QuerySet[Brew]:
 ## 6. Ошибки
 
 - Домен: `DomainError(code, message)` и наследники в
-  `apps/common/errors.py`; коды — строки (`brew_not_found`).
-- `apps/common/api/exception_handler.py` — единственное место, где `code`
+  `common/errors.py`; коды — строки (`brew_not_found`).
+- `common/api/exception_handler.py` — единственное место, где `code`
   превращается в статус: 400 валидация/`invalid_*`, 404 `*_not_found`,
   409 конфликт, 403 права.
 - Формат: `{"detail": "...", "code": "..."}` (+ `fields` при 400);
@@ -107,7 +109,8 @@ def list_brews(*, owner: User) -> QuerySet[Brew]:
 
 ## 7. Настройки и URL
 
-- `config/settings/base.py` — общее; `dev/test/prod` — только отличия.
+- `coffeLog/settings.py` — единый файл настроек; отличия окружений —
+  через переменные окружения (env), а не отдельные модули settings.
 - `AUTH_USER_MODEL = "accounts.User"` — с первого дня, до миграций.
 - Нет обязательной env — приложение падает на старте; паролей в коде нет.
 - URL: `path("api/v1/", include(...))`; `app_name`, имена `brews:create`.

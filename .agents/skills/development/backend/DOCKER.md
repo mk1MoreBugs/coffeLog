@@ -30,8 +30,8 @@
 ## 3. Окружение
 
 - Конфиг — из env, обязательные переменные падают на старте.
-- `DJANGO_SETTINGS_MODULE` — `config.settings.dev` в compose,
-  `config.settings.test` в тестах, `config.settings.prod` в prod.
+- `DJANGO_SETTINGS_MODULE` — `coffeLog.settings` во всех окружениях
+  (compose, тесты, prod); отличия задаются env-переменными.
 - `DATABASE_URL`, `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`,
   `DJANGO_ALLOWED_HOSTS`, `VITE_API_URL`.
 - `if settings.DEBUG` в бизнес-логике запрещён: окружение влияет на
