@@ -66,7 +66,7 @@ class BrewLog(models.Model):
     comment = models.TextField('комментарий', blank=True, null=True)
 
     def __str__(self):
-        return f"Заваривание {self.id} от {self.datetime}"
+        return f'Заваривание {self.id} от {self.datetime}'
 
 
 class Pouring(models.Model):
@@ -96,4 +96,4 @@ class Pouring(models.Model):
     end_time = models.TimeField('время окончания', blank=True, null=True)
 
     def __str__(self):
-        return f"Вливание #{self.id} от {self.datetime}"
+        return f'Вливание #{self.id} от {self.datetime}'

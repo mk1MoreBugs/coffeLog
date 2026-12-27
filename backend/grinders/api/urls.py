@@ -1,11 +1,14 @@
-from django.urls import include, path
-from rest_framework.routers import DefaultRouter
+from django.urls import path
 
-from grinders.api.views import GrinderViewSet
+from grinders.api.views import GrinderDetailView, GrinderListCreateView
 
-router = DefaultRouter()
-router.register(r'grinders', GrinderViewSet, basename='grinder')
+app_name = 'grinders'
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('grinders/', GrinderListCreateView.as_view(), name='grinder-list'),
+    path(
+        'grinders/<uuid:pk>/',
+        GrinderDetailView.as_view(),
+        name='grinder-detail',
+    ),
 ]

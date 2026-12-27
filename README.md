@@ -40,9 +40,21 @@ docker-compose up --build
 
 ## API Endpoints
 
-- `/api/pourings/` - Вливания (CRUD)
-- `/api/packs/` - Пачки кофе (CRUD)
-- `/api/water/` - Вода (CRUD)
-- `/api/grinders/` - Кофемолки (CRUD)
-- `/api/brew-logs/` - Заваривания (CRUD)
+Для каждой сущности таблицы доступны `select` и `insert`:
+
+| Ресурс | Список (`GET`) | По id (`GET`) | Создание (`POST`) |
+|---|---|---|---|
+| Вливания | `/api/pourings/` | `/api/pourings/<uuid>/` | `/api/pourings/` |
+| Пачки кофе | `/api/packs/` | `/api/packs/<uuid>/` | `/api/packs/` |
+| Вода | `/api/water/` | `/api/water/<uuid>/` | `/api/water/` |
+| Кофемолки | `/api/grinders/` | `/api/grinders/<uuid>/` | `/api/grinders/` |
+| Заваривания | `/api/brew-logs/` | `/api/brew-logs/<uuid>/` | `/api/brew-logs/` |
+
+- Списки постраничные: `{count, next, previous, results}`, `page_size`
+  от 1 до 100 (по умолчанию 20).
+- Ошибки в едином формате: `{"detail": "...", "code": "..."}`
+  (+ `fields` при 400).
 - `/api/health/` - Проверка живости сервиса
+
+Слои API внутри домена: `api/` → `services.py` / `selectors.py` →
+`models.py`, правила — в `domain/rules.py`, ошибки — в `common/errors.py`.

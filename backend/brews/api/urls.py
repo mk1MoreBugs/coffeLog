@@ -1,12 +1,25 @@
-from django.urls import include, path
-from rest_framework.routers import DefaultRouter
+from django.urls import path
 
-from brews.api.views import BrewLogViewSet, PouringViewSet
+from brews.api.views import (
+    BrewLogDetailView,
+    BrewLogListCreateView,
+    PouringDetailView,
+    PouringListCreateView,
+)
 
-router = DefaultRouter()
-router.register(r'pourings', PouringViewSet, basename='pouring')
-router.register(r'brew-logs', BrewLogViewSet, basename='brew-log')
+app_name = 'brews'
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('pourings/', PouringListCreateView.as_view(), name='pouring-list'),
+    path(
+        'pourings/<uuid:pk>/',
+        PouringDetailView.as_view(),
+        name='pouring-detail',
+    ),
+    path('brew-logs/', BrewLogListCreateView.as_view(), name='brew-log-list'),
+    path(
+        'brew-logs/<uuid:pk>/',
+        BrewLogDetailView.as_view(),
+        name='brew-log-detail',
+    ),
 ]

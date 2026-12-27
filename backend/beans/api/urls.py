@@ -1,11 +1,14 @@
-from django.urls import include, path
-from rest_framework.routers import DefaultRouter
+from django.urls import path
 
-from beans.api.views import CoffeePackViewSet
+from beans.api.views import CoffeePackDetailView, CoffeePackListCreateView
 
-router = DefaultRouter()
-router.register(r'packs', CoffeePackViewSet, basename='pack')
+app_name = 'beans'
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('packs/', CoffeePackListCreateView.as_view(), name='coffee-pack-list'),
+    path(
+        'packs/<uuid:pk>/',
+        CoffeePackDetailView.as_view(),
+        name='coffee-pack-detail',
+    ),
 ]

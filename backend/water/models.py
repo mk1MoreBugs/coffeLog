@@ -23,4 +23,4 @@ class WaterSource(models.Model):
     act = models.BooleanField('актуальность (act)', default=True, db_default=True)
 
     def __str__(self):
-        return f"{self.name} ({self.date})"
+        return f'{self.name} ({self.date})'

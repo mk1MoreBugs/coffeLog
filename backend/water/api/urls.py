@@ -1,11 +1,14 @@
-from django.urls import include, path
-from rest_framework.routers import DefaultRouter
+from django.urls import path
 
-from water.api.views import WaterSourceViewSet
+from water.api.views import WaterSourceDetailView, WaterSourceListCreateView
 
-router = DefaultRouter()
-router.register(r'water', WaterSourceViewSet, basename='water')
+app_name = 'water'
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('water/', WaterSourceListCreateView.as_view(), name='water-source-list'),
+    path(
+        'water/<uuid:pk>/',
+        WaterSourceDetailView.as_view(),
+        name='water-source-detail',
+    ),
 ]

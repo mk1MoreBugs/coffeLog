@@ -2,6 +2,7 @@
 
 Единый файл для всех окружений: отличия задаются переменными окружения.
 """
+
 import os
 from pathlib import Path
 
@@ -109,6 +110,6 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.AllowAny',
     ],
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 10,
+    'DEFAULT_PAGINATION_CLASS': 'common.api.pagination.DefaultPagination',
+    'EXCEPTION_HANDLER': 'common.api.exception_handler.exception_handler',
 }
